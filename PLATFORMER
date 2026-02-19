@@ -1,0 +1,82 @@
+import pygame
+from main import BLACK
+
+class Platform:
+    def __inir__(self,width,height,x,y,color):
+        self.width = width
+        self.height = height
+        self.x = x
+        self.y = y
+        self.color = color
+        self.shape = self.__setshape()
+
+    def __setshape(self):
+        return pygame.Rect(self.x,self.y,self.width,self.height)
+    
+    def show(self, display):
+        pygame.draw.rect(display,self.color,self.shape)
+
+
+
+class Player:
+    def __init__(self,width,height,x,y,color,speed):
+        self.width = width
+        self.height = height 
+        self.x = x
+        self.y = y
+        self.color = color
+        self.speed = speed
+
+    def coll(self,obj):
+        if self.shape.colliderect(obj):
+            self.y = obj.top - self.height
+            
+    def move(self, direction, speed = None):
+        if speed is None:
+            self.speed = speed
+
+        match direction:
+            case "UP":
+                self.y -= speed    
+            case "RIGHT":
+                self.x += speed
+            case "LEFT":
+                self.x -= speed
+            case _:
+                pass        
+
+    def show(self, display):
+        self.shape = pygame.draw.rect(display, self.color,(self.x,self.y,self.width,self.height))
+
+        
+class game:
+
+
+    def __init__(self):
+        self.player_width = 50
+        self.player_height= 50
+        self.player_x = 10
+        self.player_y = 10
+        self.player_speed = 10 
+        self.Player_object = Player(self.player_width, self.player_height,self.player_x,self.player_y,BLACK,self.player_speed)
+        self.Platforms_list = []
+        self.clock = pygame.time.Clock()
+        self.game_window = pygame.display.set_mode((400,600))
+
+    platform_object_list = []
+    platform_width = 50
+    playform_height = 20
+    platform_x = 200
+    platform_y = 300
+    platform_object_list.append(Platform(platform_width,playform_height,platform_x,platform_y,(0,0,0)))
+    
+
+        
+
+
+         
+
+
+def main():
+    pygame.init()
+main()
